@@ -711,6 +711,9 @@
         for (const file of data.files) {
           const name = file.name.replace(/\.[^.]+$/, '').toLowerCase();
           const slot = ALL_BG_SLOTS().find((x) => (x.file || x.key).toLowerCase() === name);
+          // Library and Theatre pictures are used by their own pages
+          const roomKey = { librarybg: 'room-library-day', librarynight: 'room-library-night', theaterday: 'room-theatre-day', theaternight: 'room-theatre-night' }[name];
+          if (roomKey) { media.backgrounds[roomKey] = file.url; done += 1; continue; }
           if (!slot) continue;
           media.backgrounds[slot.key] = file.url;
           await deleteBackgroundBlob(slot.key);
@@ -4661,6 +4664,19 @@
       const img = document.getElementById('guide-lightbox-img');
       if (img) img.style.transform = `translate(${guidePanX}px, ${guidePanY}px) scale(${guideZoom})`;
     }
+
+    // Keep settings changed on the Library and Theatre pages
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORAGE_KEY || !e.newValue) return;
+      try {
+        const other = JSON.parse(e.newValue);
+        if (other.mediaUrls) state.mediaUrls = other.mediaUrls;
+        if (typeof other.overlayOpacity === 'number') {
+          state.overlayOpacity = other.overlayOpacity;
+          document.documentElement.style.setProperty('--overlay-opacity', (other.overlayOpacity / 100).toFixed(2));
+        }
+      } catch (_err) {}
+    });
 
     // Move to the next time slot (and festival image) while the page stays open
     setInterval(() => {

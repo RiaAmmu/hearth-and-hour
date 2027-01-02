@@ -10,14 +10,29 @@
   <link rel="stylesheet" href="room.css">
 </head>
 <body data-room="theatre" data-theme="afternoon">
+  <div class="custom-bg-layer"></div>
+  <div class="custom-bg-overlay"></div>
   <main class="room">
     <header class="glass-strong rounded-3xl p-5 flex items-center justify-between gap-3">
       <div><h1 class="font-serif text-3xl font-bold">Theatre</h1><p class="text-sm text-muted">Your movie, drama and concert nook</p></div>
       <div class="flex gap-2">
         <button id="view" type="button" class="accent-btn px-3 py-2 rounded-xl text-xs font-semibold">Hide panel</button>
+        <button id="gear" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--glass-border)]">Settings</button>
         <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--glass-border)]">Planner</a>
       </div>
     </header>
+    <section id="settings" class="glass-strong rounded-3xl p-5 space-y-3 text-sm hidden">
+      <h2 class="font-serif text-xl font-bold">Background Settings</h2>
+      <label class="flex justify-between gap-3">Auto day / night <input id="auto" type="checkbox"></label>
+      <label class="flex justify-between gap-3">Picture <select id="part" class="field" style="flex:0 1 10rem"><option value="day">Day</option><option value="night">Night</option></select></label>
+      <label class="block">Readability Overlay Strength <span id="pct"></span><input id="opacity" type="range" min="0" max="65" class="w-full"></label>
+      <div class="flex flex-wrap gap-2">
+        <label class="accent-btn px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer">Upload this picture<input id="upload" type="file" accept="image/*" class="hidden"></label>
+        <button id="drive" type="button" class="accent-btn px-3 py-2 rounded-xl text-xs font-semibold">Load from Drive</button>
+        <button id="reset" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--glass-border)]">Reset picture</button>
+      </div>
+      <p id="note" class="text-muted text-xs" role="status"></p>
+    </section>
     <section id="panel" class="glass-strong rounded-3xl p-5 space-y-3">
       <form id="add" class="flex flex-wrap gap-2">
         <input id="name" required placeholder="Show, film or concert" class="field">
